@@ -13,9 +13,11 @@ BASE_DIR = Path(__file__).resolve().parents[2]
 
 
 def _normalize_database_url(raw_url: str) -> str:
-    """Normalize legacy postgres:// URLs and resolve relative SQLite paths."""
+    """Normalize legacy postgres:// URLs, enforce psycopg2 driver, and resolve relative SQLite paths."""
     if raw_url.startswith("postgres://"):
-        return raw_url.replace("postgres://", "postgresql://", 1)
+        raw_url = raw_url.replace("postgres://", "postgresql://", 1)
+    if raw_url.startswith("postgresql://"):
+        return raw_url.replace("postgresql://", "postgresql+psycopg2://", 1)
     if raw_url.startswith("sqlite:///") and not raw_url.startswith("sqlite:////"):
         rel_path = raw_url.removeprefix("sqlite:///")
         if rel_path and not Path(rel_path).is_absolute():

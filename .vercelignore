@@ -13,7 +13,13 @@ tests/
 documentation/
 render.yaml
 
-# Local environments & caches
+# Local environments, Node Neon tooling & caches
+node_modules/
+package.json
+package-lock.json
+neon.ts
+.neon
+.neon/
 .env
 .env.local
 .env.*.local

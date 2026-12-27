@@ -6,11 +6,5 @@
       "includeFiles": "{backend/**,frontend/**,models/**}",
       "excludeFiles": "{datasets/**,database/**,reports/**,tests/**,notebooks/**,documentation/**}"
     }
-  },
-  "rewrites": [
-    {
-      "source": "/(.*)",
-      "destination": "/api/index"
-    }
-  ]
+  }
 }

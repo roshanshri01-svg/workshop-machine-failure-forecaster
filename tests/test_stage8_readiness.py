@@ -75,7 +75,9 @@ def test_vercel_entrypoint_and_config_valid() -> None:
     assert vercel_json_path.is_file()
     cfg = json.loads(vercel_json_path.read_text(encoding="utf-8"))
     assert "api/index.py" in cfg.get("functions", {})
-    assert any(r.get("destination") == "/api/index" for r in cfg.get("rewrites", []))
+    # Native Vercel Flask preset routes directly to api/index.py preserving PATH_INFO
+    # (adding a catch-all rewrite to /api/index overwrites PATH_INFO to /api/index and causes 404s).
+    assert not any(r.get("destination") == "/api/index" for r in cfg.get("rewrites", []))
 
     vercelignore = (ROOT / ".vercelignore").read_text(encoding="utf-8")
     for excluded in ("datasets/", "database/backups/", "database/*.db", ".env"):

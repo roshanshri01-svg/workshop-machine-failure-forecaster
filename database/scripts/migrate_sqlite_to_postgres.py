@@ -64,7 +64,7 @@ def migrate_sqlite_to_postgres(
     batch_size: int = 1000,
 ) -> dict[str, dict[str, int]]:
     norm_target = _normalize_database_url(target_url)
-    if not norm_target.startswith("postgresql://"):
+    if not norm_target.startswith(("postgresql://", "postgresql+psycopg2://")):
         raise ValueError("Target DATABASE_URL must start with postgresql:// (or postgres://).")
 
     src_engine = create_db_engine(source_url)
