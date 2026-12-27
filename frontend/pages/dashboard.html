@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Main Dashboard — Workshop Machine Failure Forecaster</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/tokens.css">
+  <link rel="stylesheet" href="../assets/css/base.css">
+  <link rel="stylesheet" href="../assets/css/layout.css">
+  <link rel="stylesheet" href="../assets/css/components.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside id="wmff-sidebar" class="sidebar"></aside>
+    <div id="wmff-backdrop" class="sidebar-backdrop"></div>
+
+    <div class="main-area">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button id="wmff-menu-toggle" class="menu-toggle" type="button" aria-expanded="false" aria-controls="wmff-sidebar">Menu</button>
+          <span id="wmff-topbar-title" class="topbar-title">Main Dashboard</span>
+        </div>
+        <div class="topbar-right">
+          <span id="wmff-api-status" class="status-pill"><span class="dot" aria-hidden="true"></span><span>Checking API…</span></span>
+        </div>
+      </header>
+
+      <main class="content">
+        <div class="page-header">
+          <div>
+            <h1>Machine Condition Overview</h1>
+            <p class="page-subtitle">Dataset-backed view of NASA IMS bearings, degradation trends, and out-of-fold model alerts.</p>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <span class="badge badge-measured">MEASURED</span>
+            <span class="badge badge-calculated">CALCULATED</span>
+            <span class="badge badge-prediction">PREDICTION</span>
+          </div>
+        </div>
+
+        <section class="kpi-strip" aria-label="Database summary metrics">
+          <div class="kpi-cell">
+            <div class="kpi-label">Original Snapshots</div>
+            <div id="kpi-snapshots" class="kpi-value">—</div>
+            <div class="kpi-note">Source: NASA IMS raw_snapshots</div>
+          </div>
+          <div class="kpi-cell">
+            <div class="kpi-label">Channel Records</div>
+            <div id="kpi-channels" class="kpi-value">—</div>
+            <div class="kpi-note">Source: sensor_measurements</div>
+          </div>
+          <div class="kpi-cell">
+            <div class="kpi-label">Monitored Bearings</div>
+            <div id="kpi-bearings" class="kpi-value">—</div>
+            <div class="kpi-note">Across 3 run-to-failure sets</div>
+          </div>
+          <div class="kpi-cell">
+            <div class="kpi-label">High / Critical Alerts</div>
+            <div id="kpi-alerts" class="kpi-value">—</div>
+            <div class="kpi-note">Includes shaft-coupled siblings</div>
+          </div>
+        </section>
+
+        <div class="callout callout-warn">
+          <strong>Important Interpretation Notice:</strong> Laboratory constant-speed/load data (2,000 RPM / 6,000 lbs, vibration only).
+          High/critical model alerts on non-failed sibling bearings do <strong>not</strong> indicate confirmed failure due to shared-shaft vibration coupling.
+          RUL estimates marked <code>*</code> carry high uncertainty (4 failed bearings only; tree extrapolation ceiling 341.27 h on <code>IMS_SET_3</code>).
+        </div>
+
+        <div class="grid-2-1">
+          <section class="panel">
+            <div class="panel-header">
+              <div>
+                <h2 class="panel-title">RMS Degradation Trends</h2>
+                <div class="panel-meta">Active runtime hours vs. RMS acceleration (g)</div>
+              </div>
+              <span class="badge badge-measured">MEASURED</span>
+            </div>
+            <div id="dashboard-chart-wrap" class="panel-body"></div>
+          </section>
+
+          <section class="panel">
+            <div class="panel-header">
+              <div>
+                <h2 class="panel-title">Failure Status vs. Model Alerts</h2>
+                <div class="panel-meta">Strictly separated ground truth &amp; inference</div>
+              </div>
+              <span class="badge badge-prediction">PREDICTION</span>
+            </div>
+            <div id="dashboard-alerts-body" class="panel-body"></div>
+          </section>
+        </div>
+
+        <section class="panel">
+          <div class="panel-header">
+            <div>
+              <h2 class="panel-title">Monitored Bearing Identifiers &amp; Latest Out-of-Fold Predictions</h2>
+              <div class="panel-meta">Model: random_forest_cls_v1 · Leave-One-Test-Run-Out CV</div>
+            </div>
+            <a href="predict.html" class="btn btn-outline btn-sm">Run Detailed Prediction</a>
+          </div>
+          <div class="panel-body tight">
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Bearing ID</th>
+                    <th>Test Run</th>
+                    <th>Documented Outcome</th>
+                    <th>Model Alert</th>
+                    <th class="text-right">Risk Score</th>
+                    <th class="text-right">Est. RUL</th>
+                    <th>Snapshot Timestamp</th>
+                  </tr>
+                </thead>
+                <tbody id="dashboard-machines-body"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer class="site-footer">
+        <span>Workshop Machine Failure Forecaster</span>
+        <span>Zero synthetic data · Unavailable sensors shown as NULL</span>
+      </footer>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js" defer></script>
+  <script src="../assets/js/config.js" defer></script>
+  <script src="../assets/js/api.js" defer></script>
+  <script src="../assets/js/ui.js" defer></script>
+  <script src="../assets/js/pages/dashboard.js" defer></script>
+</body>
+</html>

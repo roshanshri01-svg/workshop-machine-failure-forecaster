@@ -1,0 +1,28 @@
+# Render Deployment Blueprint (Stage 8)
+services:
+  - type: web
+    name: workshop-machine-failure-forecaster
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn --chdir backend "app:create_app('production')" --bind 0.0.0.0:$PORT --workers 2 --timeout 120
+    healthCheckPath: /api/health
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.12.10"
+      - key: FLASK_ENV
+        value: production
+      - key: SECRET_KEY
+        generateValue: true
+      - key: DATABASE_URL
+        fromDatabase:
+          name: workshop-forecaster-db
+          property: connectionString
+      - key: CORS_ALLOWED_ORIGINS
+        sync: false
+      - key: MAX_UPLOAD_MB
+        value: "10"
+
+databases:
+  - name: workshop-forecaster-db
+    plan: free

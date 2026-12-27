@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Reports — Workshop Machine Failure Forecaster</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/tokens.css">
+  <link rel="stylesheet" href="../assets/css/base.css">
+  <link rel="stylesheet" href="../assets/css/layout.css">
+  <link rel="stylesheet" href="../assets/css/components.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside id="wmff-sidebar" class="sidebar"></aside>
+    <div id="wmff-backdrop" class="sidebar-backdrop"></div>
+
+    <div class="main-area">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button id="wmff-menu-toggle" class="menu-toggle" type="button" aria-expanded="false" aria-controls="wmff-sidebar">Menu</button>
+          <span id="wmff-topbar-title" class="topbar-title">Reports</span>
+        </div>
+        <div class="topbar-right">
+          <span id="wmff-api-status" class="status-pill"><span class="dot" aria-hidden="true"></span><span>Checking API…</span></span>
+        </div>
+      </header>
+
+      <main class="content">
+        <div class="page-header">
+          <div>
+            <h1>Export Traceable Reports</h1>
+            <p class="page-subtitle">Generate downloadable PDF and CSV exports embedding dataset provenance, model version, evaluation metrics, and limitations.</p>
+          </div>
+          <span class="badge badge-neutral">PDF &amp; CSV</span>
+        </div>
+
+        <div class="grid-2">
+          <section class="panel">
+            <div class="panel-header">
+              <h2 class="panel-title">Export Configuration</h2>
+              <span class="panel-meta">Server-side export via /api/reports/export</span>
+            </div>
+            <div class="panel-body" style="display:flex;flex-direction:column;gap:16px;">
+              <div class="form-field">
+                <label for="report-scope">Report Scope</label>
+                <select id="report-scope" class="select">
+                  <option value="overview">Full Condition &amp; Predictions Summary</option>
+                  <option value="models">Model Evaluation &amp; 16 LOTRO Experiments</option>
+                  <option value="provenance">Dataset Provenance &amp; SHA-256 Registry</option>
+                </select>
+              </div>
+              <div class="form-field">
+                <label for="report-model">Active Model Version</label>
+                <select id="report-model" class="select">
+                  <option value="random_forest_cls_v1">random_forest_cls_v1</option>
+                  <option value="isolation_forest_v1">isolation_forest_v1</option>
+                  <option value="baseline_rule_v1">baseline_rule_v1</option>
+                  <option value="random_forest_rul_v1">random_forest_rul_v1</option>
+                </select>
+              </div>
+              <div style="display:flex;flex-wrap:wrap;gap:10px;">
+                <button class="btn btn-primary" type="button" data-export-format="pdf">Download PDF Report</button>
+                <button class="btn btn-outline" type="button" data-export-format="csv">Download CSV Export</button>
+              </div>
+              <div id="reports-status"></div>
+            </div>
+          </section>
+
+          <section class="panel">
+            <div class="panel-header">
+              <h2 class="panel-title">Mandatory Report Contents</h2>
+              <span class="badge badge-ok">Provenance Audited</span>
+            </div>
+            <div class="panel-body">
+              <ul class="check-list">
+                <li><span class="check-mark">✓</span><span>Dataset name, version, official source URL, license, and <code>IMS.zip</code> SHA-256 checksum</span></li>
+                <li><span class="check-mark">✓</span><span>Model version tag, preprocessing version (<code>ims_v1.0</code>), and UTC generation timestamp</span></li>
+                <li><span class="check-mark">✓</span><span>Pooled and per-fold LOTRO evaluation metrics (Precision, Recall, F1, FA/day, Lead Time, RUL MAE/RMSE)</span></li>
+                <li><span class="check-mark">✓</span><span>Clear separation of <strong>Measured</strong>, <strong>Calculated</strong>, <strong>Prediction</strong>, and <strong>User Assumption</strong> fields</span></li>
+                <li><span class="check-mark">✓</span><span>Explicit disclosure of laboratory-rig, vibration-only, shaft-coupling, and RUL extrapolation limitations</span></li>
+              </ul>
+            </div>
+          </section>
+        </div>
+      </main>
+
+      <footer class="site-footer">
+        <span>Workshop Machine Failure Forecaster</span>
+        <span>Exports include full source attribution &amp; model caveats</span>
+      </footer>
+    </div>
+  </div>
+
+  <script src="../assets/js/config.js" defer></script>
+  <script src="../assets/js/api.js" defer></script>
+  <script src="../assets/js/ui.js" defer></script>
+  <script src="../assets/js/pages/reports.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Inspection Planner — Workshop Machine Failure Forecaster</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/tokens.css">
+  <link rel="stylesheet" href="../assets/css/base.css">
+  <link rel="stylesheet" href="../assets/css/layout.css">
+  <link rel="stylesheet" href="../assets/css/components.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside id="wmff-sidebar" class="sidebar"></aside>
+    <div id="wmff-backdrop" class="sidebar-backdrop"></div>
+
+    <div class="main-area">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button id="wmff-menu-toggle" class="menu-toggle" type="button" aria-expanded="false" aria-controls="wmff-sidebar">Menu</button>
+          <span id="wmff-topbar-title" class="topbar-title">Smart Inspection Planner</span>
+        </div>
+        <div class="topbar-right">
+          <span id="wmff-api-status" class="status-pill"><span class="dot" aria-hidden="true"></span><span>Checking API…</span></span>
+        </div>
+      </header>
+
+      <main class="content">
+        <div class="page-header">
+          <div>
+            <h1>Smart Inspection Planner</h1>
+            <p class="page-subtitle">Prioritize physical inspections from validated model risk signals using user-supplied capacity parameters.</p>
+          </div>
+          <span class="badge badge-assumption">USER-ENTERED ASSUMPTIONS</span>
+        </div>
+
+        <div class="callout callout-info">
+          <strong>Zero Fabricated Maintenance Records:</strong> This application does <strong>not</strong> store invented technician names,
+          work orders, or maintenance history. Technician count, shift length, and inspection duration entered below are strictly labeled as
+          <strong>user-entered scheduling assumptions</strong> (<code>is_user_assumption = true</code>).
+        </div>
+
+        <div class="grid-1-2">
+          <section class="panel">
+            <div class="panel-header">
+              <h2 class="panel-title">Scheduling Parameters</h2>
+              <span class="badge badge-assumption">Assumption</span>
+            </div>
+            <div class="panel-body">
+              <form id="planner-form" class="form-grid" style="grid-template-columns:1fr;" novalidate>
+                <div class="form-field">
+                  <label for="plan-techs">Available Technicians (User Assumption)</label>
+                  <input id="plan-techs" class="input num" type="number" min="1" max="50" value="1" required>
+                  <span class="form-hint">Number of technicians available in the planning shift.</span>
+                </div>
+                <div class="form-field">
+                  <label for="plan-duration">Inspection Duration per Bearing (Minutes)</label>
+                  <input id="plan-duration" class="input num" type="number" min="10" max="480" value="45" required>
+                  <span class="form-hint">Estimated time required for physical inspection.</span>
+                </div>
+                <div class="form-field">
+                  <label for="plan-shift">Shift Window (Hours)</label>
+                  <input id="plan-shift" class="input num" type="number" min="1" max="24" value="8" required>
+                  <span class="form-hint">Total scheduling window length.</span>
+                </div>
+                <button class="btn btn-primary" type="submit">Generate Priority Plan</button>
+              </form>
+              <div id="planner-status" style="margin-top:14px;"></div>
+            </div>
+          </section>
+
+          <section class="panel">
+            <div class="panel-header">
+              <h2 class="panel-title">Prioritized Inspection Queue</h2>
+              <span class="panel-meta">Combined model risk &amp; user assumptions</span>
+            </div>
+            <div class="panel-body tight">
+              <div class="table-wrap">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>Priority</th>
+                      <th>Bearing ID</th>
+                      <th>Model Alert</th>
+                      <th>Urgency Window</th>
+                      <th>Recommended Action</th>
+                      <th>Basis</th>
+                    </tr>
+                  </thead>
+                  <tbody id="planner-queue-body">
+                    <tr>
+                      <td colspan="6">
+                        <div class="empty-state">
+                          <div class="empty-state-title">No inspection plan generated yet</div>
+                          <div class="empty-state-body">Enter scheduling assumptions and submit once the Stage 7 Flask API (<code>/api/inspections/plan</code>) is running.</div>
+                        </div>
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </section>
+        </div>
+      </main>
+
+      <footer class="site-footer">
+        <span>Workshop Machine Failure Forecaster</span>
+        <span>All scheduling inputs clearly marked as user assumptions</span>
+      </footer>
+    </div>
+  </div>
+
+  <script src="../assets/js/config.js" defer></script>
+  <script src="../assets/js/api.js" defer></script>
+  <script src="../assets/js/ui.js" defer></script>
+  <script src="../assets/js/pages/inspections.js" defer></script>
+</body>
+</html>

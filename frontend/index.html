@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Workshop Machine Failure Forecaster — Authentic Bearing Diagnostics</title>
+  <meta name="description" content="Public industrial analytics platform for rotating bearing degradation analysis and failure risk forecasting built exclusively on authentic public datasets.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/tokens.css">
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/layout.css">
+  <link rel="stylesheet" href="assets/css/components.css">
+</head>
+<body>
+  <header class="landing-nav">
+    <div class="landing-nav-inner">
+      <div style="display:flex;align-items:center;gap:12px;">
+        <div class="brand-mark" aria-hidden="true">WM</div>
+        <div>
+          <div class="brand-title">Workshop Machine Failure Forecaster</div>
+          <div class="brand-sub">Authentic Public Industrial Data · Zero Synthetic Records</div>
+        </div>
+      </div>
+      <nav class="landing-links" aria-label="Landing navigation">
+        <a href="#objectives" class="hide-sm">Objectives</a>
+        <a href="#datasets" class="hide-sm">Datasets</a>
+        <a href="#models" class="hide-sm">ML Models</a>
+        <a href="pages/dashboard.html" class="btn btn-primary btn-sm">Open Application</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-inner">
+        <div>
+          <div class="hero-eyebrow">Condition Monitoring · Academic Industrial Platform</div>
+          <h1>Evidence-based bearing failure forecasting built on verifiable real-world measurements.</h1>
+          <p class="hero-lead">
+            Analyse real rotating-machinery vibration runs, inspect traceable raw snapshots, evaluate
+            leakage-free machine learning models, and export documented inspection reports — with no login
+            and strictly zero synthetic or fabricated data.
+          </p>
+          <div class="hero-actions">
+            <a href="pages/dashboard.html" class="btn btn-primary">Launch Dashboard</a>
+            <a href="pages/datasets.html" class="btn btn-outline" style="color:#FFFFFF;background:transparent;border-color:#475569;">Explore Datasets</a>
+            <a href="pages/predict.html" class="btn btn-outline" style="color:#FFFFFF;background:transparent;border-color:#475569;">AI Prediction</a>
+          </div>
+        </div>
+        <aside class="hero-spec-panel" aria-label="Verified repository specifications">
+          <div class="panel-meta" style="color:#93C5FD;text-transform:uppercase;letter-spacing:0.06em;font-weight:600;margin-bottom:8px;">Verified Repository Baseline</div>
+          <div class="spec-row"><span>Primary Active Dataset</span><span>NASA IMS Bearings</span></div>
+          <div class="spec-row"><span>Original Snapshots Preserved</span><span>9,464 files</span></div>
+          <div class="spec-row"><span>Channel-Snapshot Records</span><span>46,480 rows</span></div>
+          <div class="spec-row"><span>Total Raw Readings (20 kHz)</span><span>951,910,400</span></div>
+          <div class="spec-row"><span>Synthetic / Dummy Records</span><span>0 (Enforced)</span></div>
+          <div class="spec-row"><span>Cross-Validation Policy</span><span>3-Fold LOTRO</span></div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="landing-section" id="objectives">
+      <div class="section-heading">
+        <h2>Project Objectives &amp; Data Integrity Standard</h2>
+        <p>Every value displayed across the platform is strictly separated into measured sensor records, deterministic calculated features, and out-of-fold model predictions.</p>
+      </div>
+      <div class="grid-3">
+        <div class="panel">
+          <div class="panel-header"><span class="panel-title">01 · Provenance First</span><span class="badge badge-measured">MEASURED</span></div>
+          <div class="panel-body">
+            <p style="font-size:14px;color:var(--color-steel);line-height:1.55;">
+              Raw NASA IMS ASCII archives remain immutable with SHA-256 verification. Unavailable fields such as temperature and motor current are preserved explicitly as <code>NULL</code>.
+            </p>
+          </div>
+        </div>
+        <div class="panel">
+          <div class="panel-header"><span class="panel-title">02 · Causal Feature Pipeline</span><span class="badge badge-calculated">CALCULATED</span></div>
+          <div class="panel-body">
+            <p style="font-size:14px;color:var(--color-steel);line-height:1.55;">
+              Time-domain moments, Pearson kurtosis, crest/impulse/shape factors, and AC-coupled FFT spectra (20 kHz, 10 kHz Nyquist) are computed without future-data leakage.
+            </p>
+          </div>
+        </div>
+        <div class="panel">
+          <div class="panel-header"><span class="panel-title">03 · Honest ML Evaluation</span><span class="badge badge-prediction">PREDICTION</span></div>
+          <div class="panel-body">
+            <p style="font-size:14px;color:var(--color-steel);line-height:1.55;">
+              Four models are evaluated strictly out-of-fold across unseen test runs, reporting precision, recall, F1, false alarms/day, lead time, RUL error, and explicit limitations.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <hr class="divider-line">
+
+    <section class="landing-section" id="datasets">
+      <div class="section-heading">
+        <h2>Public Dataset Registry</h2>
+        <p>Incompatible datasets are never blindly merged. Unavailable or unverified upstream sources are recorded honestly without fabricating substitutes.</p>
+      </div>
+      <div class="panel">
+        <div class="panel-body tight">
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Dataset</th>
+                  <th>Source Type</th>
+                  <th>Sensors &amp; Sampling</th>
+                  <th>Status</th>
+                  <th>Notes</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>NASA IMS Bearing Dataset</strong><br><span class="panel-meta">Lee, Qiu et al. (2007) · Rexnord ZA-2115</span></td>
+                  <td>Official NASA Portal<br><a href="https://data.nasa.gov/dataset/ims-bearings" target="_blank" rel="noopener noreferrer">data.nasa.gov</a></td>
+                  <td>Vibration only (g)<br><span class="num">20 kHz · 20,480 pts</span></td>
+                  <td><span class="badge badge-ok">Active · Verified</span></td>
+                  <td>3 lab endurance runs (9,464 snapshots, 4 failed bearings). Constant 2,000 RPM / 6,000 lbs load.</td>
+                </tr>
+                <tr>
+                  <td><strong>FEMTO-ST / PRONOSTIA (PHM 2012)</strong><br><span class="panel-meta">Nectoux et al. (2012)</span></td>
+                  <td>Figshare DOI mirror<br><span class="panel-meta">Original site discontinued</span></td>
+                  <td>Vibration &amp; Temp<br><span class="num">25.6 kHz</span></td>
+                  <td><span class="badge badge-warn">Hold · Security Review</span></td>
+                  <td>Mirror archive holds binary Python pickles rather than raw CSVs; 0 rows ingested.</td>
+                </tr>
+                <tr>
+                  <td><strong>Paderborn University (KAt)</strong><br><span class="panel-meta">Lessmeier et al. (2016) · CC BY-NC 4.0</span></td>
+                  <td>Official University Server<br><a href="https://mb.uni-paderborn.de/en/kat/research/bearing-datacenter" target="_blank" rel="noopener noreferrer">mb.uni-paderborn.de</a></td>
+                  <td>Vibration &amp; Current</td>
+                  <td><span class="badge badge-neutral">Pending Upstream</span></td>
+                  <td>File server returned HTTP 503 during acquisition; no replacement data created.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <hr class="divider-line">
+
+    <section class="landing-section" id="models">
+      <div class="section-heading">
+        <h2>Validated Stage 5 Models (Pooled LOTRO Out-of-Fold Metrics)</h2>
+        <p>Metrics below come verbatim from SQLite <code>experiments</code> generated via 3-fold Leave-One-Test-Run-Out cross-validation on active NASA IMS records (n = 46,468).</p>
+      </div>
+      <div class="panel">
+        <div class="panel-body tight">
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Model Version</th>
+                  <th>Task</th>
+                  <th class="text-right">Precision</th>
+                  <th class="text-right">Recall</th>
+                  <th class="text-right">F1-Score</th>
+                  <th class="text-right">FA / Day</th>
+                  <th class="text-right">Mean Lead (h)</th>
+                  <th class="text-right">RUL MAE / RMSE (h)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="mono">baseline_rule_v1</td>
+                  <td>Statistical Threshold</td>
+                  <td class="num text-right">0.0918</td>
+                  <td class="num text-right">0.6722</td>
+                  <td class="num text-right">0.1615</td>
+                  <td class="num text-right">25.94</td>
+                  <td class="num text-right">188.43</td>
+                  <td class="text-right">—</td>
+                </tr>
+                <tr>
+                  <td class="mono">isolation_forest_v1</td>
+                  <td>Anomaly Detection</td>
+                  <td class="num text-right">0.0595</td>
+                  <td class="num text-right">0.7671</td>
+                  <td class="num text-right">0.1104</td>
+                  <td class="num text-right">70.34</td>
+                  <td class="num text-right">474.52</td>
+                  <td class="text-right">—</td>
+                </tr>
+                <tr>
+                  <td class="mono"><strong>random_forest_cls_v1</strong></td>
+                  <td>Failure Risk Classifier</td>
+                  <td class="num text-right"><strong>0.6284</strong></td>
+                  <td class="num text-right">0.4574</td>
+                  <td class="num text-right"><strong>0.5294</strong></td>
+                  <td class="num text-right"><strong>0.82</strong></td>
+                  <td class="num text-right">99.66</td>
+                  <td class="text-right">—</td>
+                </tr>
+                <tr>
+                  <td class="mono">random_forest_rul_v1</td>
+                  <td>RUL Regression</td>
+                  <td class="text-right">—</td>
+                  <td class="text-right">—</td>
+                  <td class="text-right">—</td>
+                  <td class="text-right">—</td>
+                  <td class="text-right">—</td>
+                  <td class="num text-right">191.68 / 257.83</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <div class="callout callout-warn" style="margin-top:16px;">
+        <strong>Documented Scientific Limitations:</strong>
+        NASA IMS is a constant-speed (2,000 RPM), constant-load (6,000 lbs) laboratory endurance rig — not variable-duty shop-floor machinery.
+        Only <strong>4 documented failed bearings</strong> exist across 3 sessions, so tree-based RUL predictions saturate at the training ceiling
+        (<code>IMS_SET_3</code> MAE = 291.97 h; 4,272 / 6,323 rows above 341.27 h train max) and are unvalidated on the 8 non-failed sibling bearings.
+        Shared-shaft mechanical coupling can also elevate alerts on adjacent non-failed bearings near end of test.
+      </div>
+    </section>
+
+    <hr class="divider-line">
+
+    <section class="landing-section">
+      <div class="section-heading">
+        <h2>Application Modules</h2>
+        <p>Public access with no mandatory login. Operational pages load authentic data directly via the Flask REST API (Stage 7 integration).</p>
+      </div>
+      <div class="grid-3">
+        <a href="pages/dashboard.html" class="panel" style="text-decoration:none;"><div class="panel-header"><span class="panel-title">Main Dashboard</span><span class="badge badge-neutral">Overview</span></div><div class="panel-body"><p class="panel-meta">Bearing overview, degradation trends, confirmed failures vs. sibling alerts.</p></div></a>
+        <a href="pages/datasets.html" class="panel" style="text-decoration:none;"><div class="panel-header"><span class="panel-title">Dataset Explorer</span><span class="badge badge-neutral">Browse</span></div><div class="panel-body"><p class="panel-meta">Original measurements, licenses, SHA-256 provenance, CSV upload validator.</p></div></a>
+        <a href="pages/predict.html" class="panel" style="text-decoration:none;"><div class="panel-header"><span class="panel-title">AI Prediction</span><span class="badge badge-neutral">Inference</span></div><div class="panel-body"><p class="panel-meta">Run supported models, inspect risk, contributing features, and limitations.</p></div></a>
+        <a href="pages/analytics.html" class="panel" style="text-decoration:none;"><div class="panel-header"><span class="panel-title">Analytics</span><span class="badge badge-neutral">Metrics</span></div><div class="panel-body"><p class="panel-meta">Vibration trends, model comparison, confusion matrix, 16 LOTRO experiments.</p></div></a>
+        <a href="pages/inspections.html" class="panel" style="text-decoration:none;"><div class="panel-header"><span class="panel-title">Inspection Planner</span><span class="badge badge-assumption">Assumptions</span></div><div class="panel-body"><p class="panel-meta">Configure technician capacity and duration without fabricated history.</p></div></a>
+        <a href="pages/reports.html" class="panel" style="text-decoration:none;"><div class="panel-header"><span class="panel-title">Reports</span><span class="badge badge-neutral">Exports</span></div><div class="panel-body"><p class="panel-meta">Download traceable PDF and CSV reports with source and model metadata.</p></div></a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <span>Workshop Machine Failure Forecaster · Academic Mini-Project</span>
+    <span>Authentic Real-World Public Data Only · Zero Synthetic Records</span>
+  </footer>
+</body>
+</html>

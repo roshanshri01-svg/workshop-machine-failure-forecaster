@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Analytics — Workshop Machine Failure Forecaster</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/tokens.css">
+  <link rel="stylesheet" href="../assets/css/base.css">
+  <link rel="stylesheet" href="../assets/css/layout.css">
+  <link rel="stylesheet" href="../assets/css/components.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside id="wmff-sidebar" class="sidebar"></aside>
+    <div id="wmff-backdrop" class="sidebar-backdrop"></div>
+
+    <div class="main-area">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button id="wmff-menu-toggle" class="menu-toggle" type="button" aria-expanded="false" aria-controls="wmff-sidebar">Menu</button>
+          <span id="wmff-topbar-title" class="topbar-title">Analytics</span>
+        </div>
+        <div class="topbar-right">
+          <span id="wmff-api-status" class="status-pill"><span class="dot" aria-hidden="true"></span><span>Checking API…</span></span>
+        </div>
+      </header>
+
+      <main class="content">
+        <div class="page-header">
+          <div>
+            <h1>Model Evaluation &amp; Vibration Analytics</h1>
+            <p class="page-subtitle">Leave-One-Test-Run-Out evaluation metrics, confusion matrix, vibration trend views, and RUL uncertainty analysis.</p>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <span class="badge badge-calculated">CALCULATED</span>
+            <span class="badge badge-prediction">LOTRO EVALUATION</span>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <section class="panel">
+            <div class="panel-header">
+              <h2 class="panel-title">Model Comparison (Pooled LOTRO)</h2>
+              <span class="panel-meta">Precision · Recall · F1-Score</span>
+            </div>
+            <div id="analytics-model-chart-wrap" class="panel-body"></div>
+          </section>
+
+          <section class="panel">
+            <div class="panel-header">
+              <h2 class="panel-title">Confusion Matrix (random_forest_cls_v1)</h2>
+              <span class="panel-meta">n = 46,468 active channel-snapshots</span>
+            </div>
+            <div id="analytics-cm-wrap" class="panel-body" style="display:flex;align-items:center;justify-content:center;"></div>
+          </section>
+        </div>
+
+        <section class="panel">
+          <div class="panel-header">
+            <h2 class="panel-title">Vibration &amp; Feature Trend Analysis</h2>
+            <span class="panel-meta">RMS · Kurtosis · Spectral Energy</span>
+          </div>
+          <div id="analytics-trend-wrap" class="panel-body"></div>
+        </section>
+
+        <section class="panel">
+          <div class="panel-header">
+            <h2 class="panel-title">All 16 SQLite Experiment Evaluation Records</h2>
+            <span class="panel-meta">4 models × (1 pooled overall + 3 LOTRO folds)</span>
+          </div>
+          <div class="panel-body tight">
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Experiment</th>
+                    <th class="text-right">Precision</th>
+                    <th class="text-right">Recall</th>
+                    <th class="text-right">F1</th>
+                    <th class="text-right">FA / Day</th>
+                    <th class="text-right">Lead Time</th>
+                    <th class="text-right">RUL MAE</th>
+                    <th class="text-right">RUL RMSE</th>
+                  </tr>
+                </thead>
+                <tbody id="analytics-experiments-body"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <div class="callout callout-warn">
+          <strong>RUL Extrapolation Disclosure:</strong> Tree-based RUL regression cannot extrapolate beyond training run lifespans.
+          On <code>IMS_SET_3</code> (1,052.55 h lifespan vs. 341.27 h training max), 4,272 of 6,323 test rows exceed the training ceiling,
+          producing MAE = 291.97 h and RMSE = 360.72 h. Display RUL only as an indicative window with explicit uncertainty.
+        </div>
+      </main>
+
+      <footer class="site-footer">
+        <span>Workshop Machine Failure Forecaster</span>
+        <span>All metrics traceable to SQLite experiments table</span>
+      </footer>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js" defer></script>
+  <script src="../assets/js/config.js" defer></script>
+  <script src="../assets/js/api.js" defer></script>
+  <script src="../assets/js/ui.js" defer></script>
+  <script src="../assets/js/pages/analytics.js" defer></script>
+</body>
+</html>

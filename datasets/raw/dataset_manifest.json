@@ -1,0 +1,115 @@
+{
+  "schema_version": "1.0",
+  "policy": "REAL_WORLD_PUBLIC_DATA_ONLY",
+  "generated_at_utc": "2026-12-27T10:44:48.333910+00:00",
+  "datasets": {
+    "nasa_ims": {
+      "dataset_key": "nasa_ims",
+      "name": "NASA IMS Bearing Dataset",
+      "source_type": "official_government_repository",
+      "official_landing_page": "https://data.nasa.gov/dataset/ims-bearings",
+      "download_url": "https://data.nasa.gov/docs/legacy/IMS.zip",
+      "local_relative_path": "datasets/raw/nasa_ims/IMS.zip",
+      "citation": "Lee, J., Qiu, H., Yu, G., Lin, J., and Rexnord Technical Services (2007). Bearing Data Set. IMS, University of Cincinnati. NASA Ames Prognostics Data Repository.",
+      "license_note": "NASA Open Data Portal reports 'other-license-specified' (research/public access); see embedded archive documentation.",
+      "environment_type": "laboratory_run_to_failure_endurance_test_rig",
+      "damage_classification": "experimentally_accelerated_natural_wear_to_failure",
+      "hardware_summary": "4 Rexnord ZA-2115 double-row bearings on shaft, 2000 RPM constant, 6000 lbs radial load",
+      "sampling_summary": "20,480 samples per 1-second snapshot at 20 kHz, recorded periodically (typically every 10 min); acceleration (g)",
+      "download_result": {
+        "status": "downloaded",
+        "bytes_downloaded": 1061902801,
+        "final_url_host": "data-nasa-bucket-production.s3.us-east-1.amazonaws.com",
+        "downloaded_at_utc": "2026-12-27T10:03:57.351213+00:00"
+      },
+      "official_api_metadata": {
+        "title": "IMS Bearings",
+        "license_title": "other-license-specified",
+        "license_url": null,
+        "metadata_modified": "2025-05-29T20:34:16.613387",
+        "maintainer": "Christopher Teubert",
+        "organization": "NASA",
+        "notes": "Experiments on bearings. The data set was provided by the Center for Intelligent Maintenance Systems (IMS), University of Cincinnati."
+      },
+      "limitations": [
+        "Laboratory endurance test rig under constant speed (2000 RPM) and constant radial load (6000 lbs), not variable field workshop duty cycles.",
+        "Only 3 test-to-failure sessions (12 total bearing positions, a small subset reaching documented failure).",
+        "No temperature, motor current, load fluctuation, or maintenance work-order logs recorded.",
+        "Units and channel mappings rely on embedded Readme Document for IMS Bearing Data.pdf; Test 1 uses 2 channels per bearing while Tests 2 and 3 use 1 channel per bearing."
+      ],
+      "file_size_bytes": 1061902801,
+      "checksums": {
+        "sha256": "6cb42c263b0281c725abf99f4b9fcf49915c949f31dbd2333877dc2e06ce9ec2",
+        "md5": "57b2e74587d73b5485fe0d55731e1331"
+      },
+      "integrity_verified": true
+    },
+    "femto_pronostia": {
+      "dataset_key": "femto_pronostia",
+      "name": "FEMTO-ST / PRONOSTIA Bearing Dataset (IEEE PHM 2012 Data Challenge)",
+      "source_type": "public_research_mirror_original_site_discontinued",
+      "original_official_source": "https://www.femto-st.fr/en/Research-departments/AS2M/Research-groups/PHM/IEEE-PHM-2012-Data-challenge",
+      "mirror_landing_page": "https://doi.org/10.6084/m9.figshare.30595484.v1",
+      "download_url": "https://ndownloader.figshare.com/files/59486987",
+      "local_relative_path": "datasets/raw/femto_pronostia/IEEE_2012_PHM_Prognostic_Challenge_dataset.7z",
+      "citation": "Nectoux, P., Gouriveau, R., Medjaher, K., Ramasso, E., Chebel-Morello, B., Zerhouni, N., & Varnier, C. (2012). PRONOSTIA: An experimental platform for bearings accelerated degradation tests. IEEE ICPHM.",
+      "license_note": "Original FEMTO-ST challenge release for academic research; Figshare mirror reports license=null. Preserved strictly for academic non-commercial research with attribution.",
+      "environment_type": "laboratory_accelerated_degradation_platform",
+      "damage_classification": "experimentally_accelerated_wear_to_failure",
+      "hardware_summary": "17 run-to-failure bearings (6 learning + 11 test) across 3 speed/load conditions (1800 RPM/4000 N, 1650 RPM/4200 N, 1500 RPM/5000 N)",
+      "sampling_summary": "Horizontal & vertical vibration at 25.6 kHz (2560 samples / 0.1 s every 10 s); temperature where recorded",
+      "expected_mirror_md5": "bc1f94f1c6be497653eb5a43e8a41f0f",
+      "download_result": {
+        "status": "downloaded",
+        "bytes_downloaded": 195550299,
+        "final_url_host": "44c1cec316ec56bca76dfd65d2882b20.r2.cloudflarestorage.com",
+        "downloaded_at_utc": "2026-12-27T10:44:42.889163+00:00"
+      },
+      "limitations": [
+        "Original FEMTO-ST challenge download page is no longer actively hosted; obtained from verifiable Figshare DOI archive (md5 matched against Figshare API metadata).",
+        "Figshare mirror metadata leaves license field blank (null).",
+        "Laboratory accelerated degradation platform (PRONOSTIA), not long-duration industrial shop-floor machines.",
+        "Some bearing runs in the test set are truncated before failure (censored runs for the PHM 2012 competition).",
+        "Temperature sensor files are absent for a subset of bearings; must be preserved as NULL/unavailable.",
+        "Different sampling rate (25.6 kHz) and bearing geometry than NASA IMS (20 kHz) \u2014 must not be blindly merged."
+      ],
+      "file_size_bytes": 195550299,
+      "checksums": {
+        "sha256": "72f1e5fef9ce7fc0762d192df6aa7749c6a30fc2bedf6571998b1eaf3de4faaf",
+        "md5": "bc1f94f1c6be497653eb5a43e8a41f0f"
+      },
+      "md5_matches_figshare_api": true,
+      "integrity_verified": true
+    },
+    "paderborn_kat": {
+      "dataset_key": "paderborn_kat",
+      "name": "Paderborn University Bearing Dataset (KAt DataCenter)",
+      "source_type": "official_university_repository",
+      "official_landing_page": "https://mb.uni-paderborn.de/en/kat/research/bearing-datacenter",
+      "download_url": "https://groups.uni-paderborn.de/kat/BearingDataCenter/",
+      "license_note": "Creative Commons Attribution-NonCommercial 4.0 International (CC BY-NC 4.0)",
+      "citation": "Lessmeier, C., Kimotho, J. K., Zimmer, D., & Sextro, W. (2016). Condition Monitoring of Bearing Damage in Electromechanical Drive Systems by Using Motor Current Signals of Electric Motors. PHME16, Bilbao, Spain.",
+      "environment_type": "laboratory_modular_test_rig",
+      "damage_classification": "mixed_healthy_artificially_damaged_and_real_accelerated_damage",
+      "download_result": {
+        "status": "unavailable_upstream_503",
+        "documentation_page_check": {
+          "http_status": 200,
+          "content_type": "text/html; charset=utf-8",
+          "checked_at_utc": "2026-12-27T10:44:46.725317+00:00"
+        },
+        "file_server_check": {
+          "http_status": 503,
+          "content_type": "text/html; charset=utf-8",
+          "checked_at_utc": "2026-12-27T10:44:48.333910+00:00"
+        },
+        "note": "Official Paderborn file server returned HTTP 503 maintenance/temporarily unavailable. No replacement or synthetic data was created."
+      },
+      "integrity_verified": false,
+      "limitations": [
+        "Not downloaded in Stage 2 because the official Paderborn file server (groups.uni-paderborn.de/kat/BearingDataCenter/) returned HTTP 503.",
+        "Dataset contains steady-state damage classification recordings (healthy, artificially induced EDM/drilling/engraver damage, and real fatigue damage) rather than full continuous run-to-failure RUL trajectories."
+      ]
+    }
+  }
+}

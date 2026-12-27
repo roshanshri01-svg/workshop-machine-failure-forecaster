@@ -1,0 +1,354 @@
+{
+  "generated_at_utc": "2026-12-27T14:04:03.651600+00:00",
+  "preprocessing_version": "ims_v1.0",
+  "split_strategy": "Leave-One-Test-Run-Out (LOTRO) 3-fold CV across IMS_SET_1, IMS_SET_2, IMS_SET_3",
+  "proxy_label_definition": "target_degraded=1 for final 15% active runtime hours on documented failed bearings; 0 otherwise",
+  "feature_cols": [
+    "rms",
+    "std",
+    "peak_to_peak",
+    "peak_abs",
+    "skewness",
+    "kurtosis",
+    "crest_factor",
+    "impulse_factor",
+    "shape_factor",
+    "dominant_freq_hz",
+    "spectral_energy",
+    "spectral_centroid_hz",
+    "band_energy_0_500_hz",
+    "band_energy_500_2000_hz",
+    "band_energy_2000_5000_hz",
+    "band_energy_5000_10000_hz",
+    "rms_roll_mean_6",
+    "rms_roll_std_6",
+    "rms_roll_max_6",
+    "rms_roll_mean_36",
+    "rms_ratio_to_baseline"
+  ],
+  "charts_generated": [
+    "reports/stage5_ml/01_model_comparison.png",
+    "reports/stage5_ml/02_confusion_matrices.png",
+    "reports/stage5_ml/03_rf_feature_importances.png",
+    "reports/stage5_ml/04_rul_oof_predictions.png"
+  ],
+  "models": {
+    "baseline_rule_v1": {
+      "algorithm": "Statistical Threshold Baseline (RMS Ratio | Kurtosis)",
+      "task_type": "failure_risk",
+      "artifact": "models/baseline_rule_v1.joblib",
+      "overall_oof_metrics": {
+        "precision": 0.0918,
+        "recall": 0.6722,
+        "f1_score": 0.1615,
+        "confusion_matrix": [
+          [
+            28330,
+            15768
+          ],
+          [
+            777,
+            1593
+          ]
+        ],
+        "false_alarms_per_day": 25.94,
+        "prediction_lead_time_hours": 188.43
+      },
+      "fold_metrics": [
+        {
+          "precision": 0.0781,
+          "recall": 1.0,
+          "f1_score": 0.1449,
+          "confusion_matrix": [
+            [
+              960,
+              15016
+            ],
+            [
+              0,
+              1272
+            ]
+          ],
+          "false_alarms_per_day": 144.66,
+          "prediction_lead_time_hours": 334.62,
+          "fold_held_out": "IMS_SET_1",
+          "thresholds": {
+            "rms_ratio": 1.0195,
+            "kurtosis": 4.6668
+          }
+        },
+        {
+          "precision": 0.2619,
+          "recall": 1.0,
+          "f1_score": 0.4151,
+          "confusion_matrix": [
+            [
+              3363,
+              417
+            ],
+            [
+              0,
+              148
+            ]
+          ],
+          "false_alarms_per_day": 11.35,
+          "prediction_lead_time_hours": 55.67,
+          "fold_held_out": "IMS_SET_2",
+          "thresholds": {
+            "rms_ratio": 1.2725,
+            "kurtosis": 5.2731
+          }
+        },
+        {
+          "precision": 0.3406,
+          "recall": 0.1821,
+          "f1_score": 0.2373,
+          "confusion_matrix": [
+            [
+              24007,
+              335
+            ],
+            [
+              777,
+              173
+            ]
+          ],
+          "false_alarms_per_day": 2.55,
+          "prediction_lead_time_hours": 28.83,
+          "fold_held_out": "IMS_SET_3",
+          "thresholds": {
+            "rms_ratio": 1.2868,
+            "kurtosis": 5.5503
+          }
+        }
+      ],
+      "final_thresholds": {
+        "rms_ratio_threshold": 1.272,
+        "kurtosis_threshold": 5.3032,
+        "feature_cols": [
+          "rms_ratio_to_baseline",
+          "kurtosis"
+        ]
+      },
+      "limitations": "Trained exclusively on NASA IMS laboratory endurance test rig data (constant 2000 RPM, 6000 lbs radial load, 3 run-to-failure sessions, 4 documented failed bearings). Vibration only (no temperature or motor current). Supervised proxy label defines late-stage degradation as the final 15% of active runtime hours on documented failed bearings. May not generalize to variable-speed/variable-load shop-floor machines."
+    },
+    "isolation_forest_v1": {
+      "algorithm": "IsolationForest (StandardScaler + 200 trees, contamination=0.05)",
+      "task_type": "anomaly_detection",
+      "artifact": "models/isolation_forest_v1.joblib",
+      "overall_oof_metrics": {
+        "precision": 0.0595,
+        "recall": 0.7671,
+        "f1_score": 0.1104,
+        "confusion_matrix": [
+          [
+            15359,
+            28739
+          ],
+          [
+            552,
+            1818
+          ]
+        ],
+        "false_alarms_per_day": 70.34,
+        "prediction_lead_time_hours": 474.52
+      },
+      "fold_metrics": [
+        {
+          "precision": 0.0737,
+          "recall": 1.0,
+          "f1_score": 0.1374,
+          "confusion_matrix": [
+            [
+              0,
+              15976
+            ],
+            [
+              0,
+              1272
+            ]
+          ],
+          "false_alarms_per_day": 151.62,
+          "prediction_lead_time_hours": 341.27,
+          "fold_held_out": "IMS_SET_1"
+        },
+        {
+          "precision": 0.0941,
+          "recall": 1.0,
+          "f1_score": 0.172,
+          "confusion_matrix": [
+            [
+              2355,
+              1425
+            ],
+            [
+              0,
+              148
+            ]
+          ],
+          "false_alarms_per_day": 58.52,
+          "prediction_lead_time_hours": 163.0,
+          "fold_held_out": "IMS_SET_2"
+        },
+        {
+          "precision": 0.0339,
+          "recall": 0.4189,
+          "f1_score": 0.0627,
+          "confusion_matrix": [
+            [
+              13004,
+              11338
+            ],
+            [
+              552,
+              398
+            ]
+          ],
+          "false_alarms_per_day": 54.6,
+          "prediction_lead_time_hours": 1052.55,
+          "fold_held_out": "IMS_SET_3"
+        }
+      ],
+      "limitations": "Trained exclusively on NASA IMS laboratory endurance test rig data (constant 2000 RPM, 6000 lbs radial load, 3 run-to-failure sessions, 4 documented failed bearings). Vibration only (no temperature or motor current). Supervised proxy label defines late-stage degradation as the final 15% of active runtime hours on documented failed bearings. May not generalize to variable-speed/variable-load shop-floor machines."
+    },
+    "random_forest_cls_v1": {
+      "algorithm": "RandomForestClassifier (200 trees, max_depth=8, balanced)",
+      "task_type": "failure_risk",
+      "artifact": "models/random_forest_cls_v1.joblib",
+      "overall_oof_metrics": {
+        "precision": 0.6284,
+        "recall": 0.4574,
+        "f1_score": 0.5294,
+        "confusion_matrix": [
+          [
+            43457,
+            641
+          ],
+          [
+            1286,
+            1084
+          ]
+        ],
+        "false_alarms_per_day": 0.82,
+        "prediction_lead_time_hours": 99.66
+      },
+      "fold_metrics": [
+        {
+          "precision": 0.6192,
+          "recall": 0.7209,
+          "f1_score": 0.6662,
+          "confusion_matrix": [
+            [
+              15412,
+              564
+            ],
+            [
+              355,
+              917
+            ]
+          ],
+          "false_alarms_per_day": 2.5,
+          "prediction_lead_time_hours": 183.56,
+          "fold_held_out": "IMS_SET_1"
+        },
+        {
+          "precision": 0.6538,
+          "recall": 0.2297,
+          "f1_score": 0.34,
+          "confusion_matrix": [
+            [
+              3762,
+              18
+            ],
+            [
+              114,
+              34
+            ]
+          ],
+          "false_alarms_per_day": 0.88,
+          "prediction_lead_time_hours": 7.67,
+          "fold_held_out": "IMS_SET_2"
+        },
+        {
+          "precision": 0.6927,
+          "recall": 0.14,
+          "f1_score": 0.2329,
+          "confusion_matrix": [
+            [
+              24283,
+              59
+            ],
+            [
+              817,
+              133
+            ]
+          ],
+          "false_alarms_per_day": 0.45,
+          "prediction_lead_time_hours": 23.83,
+          "fold_held_out": "IMS_SET_3"
+        }
+      ],
+      "feature_importances": {
+        "rms": 0.06219,
+        "std": 0.10037,
+        "peak_to_peak": 0.01511,
+        "peak_abs": 0.02466,
+        "skewness": 0.01023,
+        "kurtosis": 0.02554,
+        "crest_factor": 0.00161,
+        "impulse_factor": 0.00141,
+        "shape_factor": 0.02742,
+        "dominant_freq_hz": 0.00884,
+        "spectral_energy": 0.10138,
+        "spectral_centroid_hz": 0.03543,
+        "band_energy_0_500_hz": 0.03613,
+        "band_energy_500_2000_hz": 0.07246,
+        "band_energy_2000_5000_hz": 0.07091,
+        "band_energy_5000_10000_hz": 0.0261,
+        "rms_roll_mean_6": 0.10703,
+        "rms_roll_std_6": 0.00705,
+        "rms_roll_max_6": 0.07369,
+        "rms_roll_mean_36": 0.09308,
+        "rms_ratio_to_baseline": 0.09935
+      },
+      "limitations": "Trained exclusively on NASA IMS laboratory endurance test rig data (constant 2000 RPM, 6000 lbs radial load, 3 run-to-failure sessions, 4 documented failed bearings). Vibration only (no temperature or motor current). Supervised proxy label defines late-stage degradation as the final 15% of active runtime hours on documented failed bearings. May not generalize to variable-speed/variable-load shop-floor machines."
+    },
+    "random_forest_rul_v1": {
+      "algorithm": "RandomForestRegressor (200 trees, max_depth=8)",
+      "task_type": "rul_estimation",
+      "artifact": "models/random_forest_rul_v1.joblib",
+      "overall_oof_metrics": {
+        "rul_mae_hours": 191.68,
+        "rul_rmse_hours": 257.83
+      },
+      "fold_metrics": [
+        {
+          "fold_held_out": "IMS_SET_1",
+          "failed_bearings_tested": [
+            "IMS-S1-B3",
+            "IMS-S1-B4"
+          ],
+          "rul_mae_hours": 136.89,
+          "rul_rmse_hours": 165.12
+        },
+        {
+          "fold_held_out": "IMS_SET_2",
+          "failed_bearings_tested": [
+            "IMS-S2-B1"
+          ],
+          "rul_mae_hours": 27.13,
+          "rul_rmse_hours": 33.24
+        },
+        {
+          "fold_held_out": "IMS_SET_3",
+          "failed_bearings_tested": [
+            "IMS-S3-B3"
+          ],
+          "rul_mae_hours": 291.97,
+          "rul_rmse_hours": 360.72
+        }
+      ],
+      "limitations": "Trained exclusively on NASA IMS laboratory endurance test rig data (constant 2000 RPM, 6000 lbs radial load, 3 run-to-failure sessions, 4 documented failed bearings). Vibration only (no temperature or motor current). Supervised proxy label defines late-stage degradation as the final 15% of active runtime hours on documented failed bearings. May not generalize to variable-speed/variable-load shop-floor machines. CRITICAL RUL LIMITATION: Only 4 failed bearings exist across 3 sessions, with lifespans ranging from 163.5 h (Set 2) to 1,052.6 h (Set 3). RUL MAE/RMSE reflects genuine high uncertainty; treat estimates as rough indicative windows, not exact failure countdowns."
+    }
+  }
+}

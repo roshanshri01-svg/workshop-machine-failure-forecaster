@@ -1,0 +1,25 @@
+# Core Web & API
+Flask>=3.0.0,<4.0.0
+Flask-CORS>=5.0.0,<6.0.0
+python-dotenv>=1.0.1,<2.0.0
+gunicorn>=22.0.0,<24.0.0
+
+# Database
+SQLAlchemy>=2.0.30,<3.0.0
+psycopg2-binary>=2.9.9,<3.0.0
+
+# Data & Machine Learning
+pandas>=2.2.0,<3.0.0
+numpy>=1.26.0,<3.0.0
+scikit-learn>=1.5.0,<2.0.0
+scipy>=1.13.0,<2.0.0
+joblib>=1.4.0,<2.0.0
+
+# Reporting
+reportlab>=4.2.0,<5.0.0
+
+# HTTP acquisition (Stage 2)
+requests>=2.32.0,<3.0.0
+
+# Testing & Quality
+pytest>=8.2.0,<10.0.0

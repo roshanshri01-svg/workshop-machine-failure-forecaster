@@ -1,0 +1,111 @@
+{
+  "schema_version": "1.0",
+  "verified_at_utc": "2026-12-27T10:45:16.534179+00:00",
+  "policy": "REAL_WORLD_PUBLIC_DATA_ONLY",
+  "results": {
+    "nasa_ims": {
+      "status": "verified",
+      "verified": true,
+      "path": "datasets/raw/nasa_ims/IMS.zip",
+      "file_size_bytes": 1061902801,
+      "size_matches_manifest": true,
+      "sha256": "6cb42c263b0281c725abf99f4b9fcf49915c949f31dbd2333877dc2e06ce9ec2",
+      "sha256_matches_manifest": true,
+      "md5": "57b2e74587d73b5485fe0d55731e1331",
+      "md5_matches_manifest": true,
+      "md5_matches_upstream_mirror": null,
+      "archive_check": {
+        "archive_type": "zip",
+        "crc_test_passed": true,
+        "first_bad_member": null,
+        "member_count": 10,
+        "members": [
+          {
+            "filename": "IMS/",
+            "file_size_bytes": 0,
+            "compress_size_bytes": 0,
+            "crc": "00000000"
+          },
+          {
+            "filename": "__MACOSX/._IMS",
+            "file_size_bytes": 312,
+            "compress_size_bytes": 177,
+            "crc": "c596b5da"
+          },
+          {
+            "filename": "IMS/1st_test.rar",
+            "file_size_bytes": 366567310,
+            "compress_size_bytes": 366679130,
+            "crc": "60ba24a6"
+          },
+          {
+            "filename": "__MACOSX/IMS/._1st_test.rar",
+            "file_size_bytes": 212,
+            "compress_size_bytes": 134,
+            "crc": "f2de6807"
+          },
+          {
+            "filename": "IMS/Readme Document for IMS Bearing Data.pdf",
+            "file_size_bytes": 400443,
+            "compress_size_bytes": 380789,
+            "crc": "e26a2cc1"
+          },
+          {
+            "filename": "__MACOSX/IMS/._Readme Document for IMS Bearing Data.pdf",
+            "file_size_bytes": 212,
+            "compress_size_bytes": 134,
+            "crc": "f2de6807"
+          },
+          {
+            "filename": "IMS/2nd_test.rar",
+            "file_size_bytes": 85581092,
+            "compress_size_bytes": 85607197,
+            "crc": "a5fc6970"
+          },
+          {
+            "filename": "__MACOSX/IMS/._2nd_test.rar",
+            "file_size_bytes": 212,
+            "compress_size_bytes": 134,
+            "crc": "f2de6807"
+          },
+          {
+            "filename": "IMS/3rd_test.rar",
+            "file_size_bytes": 609047134,
+            "compress_size_bytes": 609232914,
+            "crc": "99d6e111"
+          },
+          {
+            "filename": "__MACOSX/IMS/._3rd_test.rar",
+            "file_size_bytes": 212,
+            "compress_size_bytes": 134,
+            "crc": "f2de6807"
+          }
+        ]
+      }
+    },
+    "femto_pronostia": {
+      "status": "verified",
+      "verified": true,
+      "path": "datasets/raw/femto_pronostia/IEEE_2012_PHM_Prognostic_Challenge_dataset.7z",
+      "file_size_bytes": 195550299,
+      "size_matches_manifest": true,
+      "sha256": "72f1e5fef9ce7fc0762d192df6aa7749c6a30fc2bedf6571998b1eaf3de4faaf",
+      "sha256_matches_manifest": true,
+      "md5": "bc1f94f1c6be497653eb5a43e8a41f0f",
+      "md5_matches_manifest": true,
+      "md5_matches_upstream_mirror": true,
+      "archive_check": {
+        "archive_type": "7z",
+        "magic_hex": "377abcaf271c",
+        "magic_valid": true,
+        "format_version": "0.4",
+        "note": "7z CRC body extraction verification requires py7zr or 7z CLI."
+      }
+    },
+    "paderborn_kat": {
+      "status": "unavailable_upstream_503",
+      "verified": false,
+      "note": "Official Paderborn file server returned HTTP 503 maintenance/temporarily unavailable. No replacement or synthetic data was created."
+    }
+  }
+}

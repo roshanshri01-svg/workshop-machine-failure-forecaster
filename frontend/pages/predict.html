@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Prediction — Workshop Machine Failure Forecaster</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/tokens.css">
+  <link rel="stylesheet" href="../assets/css/base.css">
+  <link rel="stylesheet" href="../assets/css/layout.css">
+  <link rel="stylesheet" href="../assets/css/components.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside id="wmff-sidebar" class="sidebar"></aside>
+    <div id="wmff-backdrop" class="sidebar-backdrop"></div>
+
+    <div class="main-area">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button id="wmff-menu-toggle" class="menu-toggle" type="button" aria-expanded="false" aria-controls="wmff-sidebar">Menu</button>
+          <span id="wmff-topbar-title" class="topbar-title">AI Prediction</span>
+        </div>
+        <div class="topbar-right">
+          <span id="wmff-api-status" class="status-pill"><span class="dot" aria-hidden="true"></span><span>Checking API…</span></span>
+        </div>
+      </header>
+
+      <main class="content">
+        <div class="page-header">
+          <div>
+            <h1>Bearing Failure Risk &amp; Explanation</h1>
+            <p class="page-subtitle">Analyse a verified machine run, inspect risk assessment, contributing features, and explicit model limitations.</p>
+          </div>
+          <span class="badge badge-prediction">MODEL PREDICTION</span>
+        </div>
+
+        <section class="panel">
+          <div class="panel-header">
+            <h2 class="panel-title">Select Machine Run &amp; Model Version</h2>
+            <span class="panel-meta">Out-of-fold models trained strictly on NASA IMS</span>
+          </div>
+          <div class="panel-body">
+            <form id="prediction-form" class="form-grid" novalidate>
+              <div class="form-field">
+                <label for="pred-machine">Machine / Bearing Identifier</label>
+                <select id="pred-machine" class="select">
+                  <option value="">Connect Stage 7 API to load bearings…</option>
+                </select>
+                <span class="form-hint">Populated from SQLite machines table via /api/machines.</span>
+              </div>
+              <div class="form-field">
+                <label for="pred-model">Model Version</label>
+                <select id="pred-model" class="select">
+                  <option value="random_forest_cls_v1">random_forest_cls_v1 (Failure Risk · F1 0.5294, FA/d 0.82)</option>
+                  <option value="isolation_forest_v1">isolation_forest_v1 (Anomaly Detection · Recall 0.7671)</option>
+                  <option value="baseline_rule_v1">baseline_rule_v1 (Threshold Baseline · F1 0.1615)</option>
+                  <option value="random_forest_rul_v1">random_forest_rul_v1 (RUL Estimate · High Uncertainty)</option>
+                </select>
+                <span class="form-hint">All four Stage 5 Joblib artifacts are versioned and evaluated via LOTRO CV.</span>
+              </div>
+              <div class="form-field full">
+                <button class="btn btn-primary" type="submit" style="width:fit-content;">Generate Prediction</button>
+              </div>
+            </form>
+          </div>
+        </section>
+
+        <div class="grid-2">
+          <section class="panel">
+            <div class="panel-header">
+              <h2 class="panel-title">Risk Assessment Output</h2>
+              <span class="badge badge-prediction">PREDICTION</span>
+            </div>
+            <div id="prediction-output" class="panel-body">
+              <div class="empty-state">
+                <div class="empty-state-title">No prediction executed yet</div>
+                <div class="empty-state-body">Select a verified machine run after connecting the Flask REST API (Stage 7). No fabricated prediction is preloaded.</div>
+              </div>
+            </div>
+          </section>
+
+          <section class="panel">
+            <div class="panel-header">
+              <h2 class="panel-title">Top Contributing Features</h2>
+              <span class="badge badge-calculated">EXPLAINABILITY</span>
+            </div>
+            <div id="contrib-chart-wrap" class="panel-body">
+              <div class="empty-state">
+                <div class="empty-state-title">Waiting for inference payload</div>
+                <div class="empty-state-body">Displays the top 5 features ranked by |robust z-shift vs. healthy median| × model importance.</div>
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <div class="callout callout-warn">
+          <strong>Known Model Limitations (Stage 5 Verified):</strong>
+          (1) Trained strictly on NASA IMS laboratory rig data (constant 2,000 RPM / 6,000 lbs, vibration only; temperature &amp; current are NULL).
+          (2) Recall drops on unseen sessions (<code>IMS_SET_2</code>: 0.2297, <code>IMS_SET_3</code>: 0.1400).
+          (3) Shared-shaft coupling can elevate risk scores on adjacent non-failed bearings near end-of-test.
+          (4) Tree-based RUL cannot extrapolate beyond the 341.27 h training max on <code>IMS_SET_3</code> (MAE 291.97 h) and is unvalidated on the 8 non-failed sibling bearings.
+        </div>
+      </main>
+
+      <footer class="site-footer">
+        <span>Workshop Machine Failure Forecaster</span>
+        <span>Predictions clearly separated from raw measurements</span>
+      </footer>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js" defer></script>
+  <script src="../assets/js/config.js" defer></script>
+  <script src="../assets/js/api.js" defer></script>
+  <script src="../assets/js/ui.js" defer></script>
+  <script src="../assets/js/pages/predict.js" defer></script>
+</body>
+</html>

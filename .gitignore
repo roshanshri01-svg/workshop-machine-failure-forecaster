@@ -1,0 +1,48 @@
+# Environment & Secrets
+.env
+.env.local
+.env.*.local
+*.pem
+*.key
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+venv/
+.venv/
+env/
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Local Databases
+*.db
+*.sqlite
+*.sqlite3
+
+# Raw large dataset archives (keep README.md and manifest/verification JSON files tracked)
+datasets/raw/*
+!datasets/raw/README.md
+!datasets/raw/.gitkeep
+!datasets/raw/*manifest*.json
+!datasets/raw/*verification*.json
+
+# Processed large artifacts (keep README.md tracked)
+datasets/processed/*
+!datasets/processed/README.md
+!datasets/processed/.gitkeep
+
+# Generated reports & temporary uploads
+reports/exports/*
+!reports/exports/.gitkeep
+tmp/
+uploads/
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

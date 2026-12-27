@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dataset Explorer — Workshop Machine Failure Forecaster</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/tokens.css">
+  <link rel="stylesheet" href="../assets/css/base.css">
+  <link rel="stylesheet" href="../assets/css/layout.css">
+  <link rel="stylesheet" href="../assets/css/components.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside id="wmff-sidebar" class="sidebar"></aside>
+    <div id="wmff-backdrop" class="sidebar-backdrop"></div>
+
+    <div class="main-area">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button id="wmff-menu-toggle" class="menu-toggle" type="button" aria-expanded="false" aria-controls="wmff-sidebar">Menu</button>
+          <span id="wmff-topbar-title" class="topbar-title">Dataset Explorer</span>
+        </div>
+        <div class="topbar-right">
+          <span id="wmff-api-status" class="status-pill"><span class="dot" aria-hidden="true"></span><span>Checking API…</span></span>
+        </div>
+      </header>
+
+      <main class="content">
+        <div class="page-header">
+          <div>
+            <h1>Dataset Explorer &amp; Provenance</h1>
+            <p class="page-subtitle">Inspect registered real-world datasets, licensing, SHA-256 checksums, and original sensor measurements.</p>
+          </div>
+          <span class="badge badge-measured">MEASURED SOURCE</span>
+        </div>
+
+        <section class="panel">
+          <div class="panel-header">
+            <h2 class="panel-title">Registered Datasets</h2>
+            <span class="panel-meta">Incompatible datasets are kept strictly separated</span>
+          </div>
+          <div class="panel-body tight">
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Dataset &amp; Version</th>
+                    <th>Status</th>
+                    <th>License</th>
+                    <th>Sampling Rate</th>
+                    <th>SHA-256 Prefix</th>
+                    <th>Source</th>
+                  </tr>
+                </thead>
+                <tbody id="datasets-table-body"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <section class="panel">
+          <div class="panel-header">
+            <h2 class="panel-title">Original Measurement Records</h2>
+            <div class="toolbar">
+              <select id="meas-run-filter" class="select" style="width:auto;" aria-label="Filter by test run">
+                <option value="">All test runs</option>
+                <option value="IMS_SET_1">IMS_SET_1</option>
+                <option value="IMS_SET_2">IMS_SET_2</option>
+                <option value="IMS_SET_3">IMS_SET_3</option>
+              </select>
+              <input id="meas-search-input" class="input" style="width:210px;" type="search" placeholder="Filter bearing ID…" aria-label="Filter by bearing ID">
+            </div>
+          </div>
+          <div class="panel-body tight">
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Snapshot ID</th>
+                    <th>Bearing</th>
+                    <th>Timestamp</th>
+                    <th class="text-right">Ch</th>
+                    <th class="text-right">RMS (g)</th>
+                    <th class="text-right">Peak Abs (g)</th>
+                    <th>Temp (°C)</th>
+                    <th>Current (A)</th>
+                  </tr>
+                </thead>
+                <tbody id="measurements-table-body"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <section class="panel">
+          <div class="panel-header">
+            <div>
+              <h2 class="panel-title">Upload Compatible CSV Dataset</h2>
+              <div class="panel-meta">Schema-validated upload · Maximum 10 MB · .csv only</div>
+            </div>
+            <span class="badge badge-neutral">Validated User Upload</span>
+          </div>
+          <div class="panel-body" style="display:flex;flex-direction:column;gap:14px;">
+            <div id="csv-dropzone" class="dropzone">
+              <p style="font-size:14px;font-weight:600;color:var(--color-navy);">Drop a verified CSV file here or select from disk</p>
+              <p class="panel-meta">Client checks extension and 10 MB cap; server-side schema validation verifies headers and numeric fields.</p>
+              <input id="csv-file-input" type="file" accept=".csv,text/csv" style="margin-top:8px;">
+            </div>
+            <div id="csv-upload-feedback"></div>
+            <div>
+              <button id="csv-upload-btn" class="btn btn-primary" type="button" disabled>Validate &amp; Upload CSV</button>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer class="site-footer">
+        <span>Workshop Machine Failure Forecaster</span>
+        <span>Raw archives preserved unmodified · Missing sensors displayed as NULL</span>
+      </footer>
+    </div>
+  </div>
+
+  <script src="../assets/js/config.js" defer></script>
+  <script src="../assets/js/api.js" defer></script>
+  <script src="../assets/js/ui.js" defer></script>
+  <script src="../assets/js/pages/datasets.js" defer></script>
+</body>
+</html>
