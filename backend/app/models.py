@@ -42,7 +42,7 @@ class Dataset(Base):
             "data_origin IN ('authentic_public_dataset', 'validated_user_upload')",
             name="ck_datasets_origin_authentic",
         ),
-        CheckConstraint("is_synthetic = 0", name="ck_datasets_no_synthetic"),
+        CheckConstraint("NOT is_synthetic", name="ck_datasets_no_synthetic"),
         CheckConstraint(
             "status IN ('active', 'registered_pending_upstream', 'hold_security_review', 'archived')",
             name="ck_datasets_status_valid",

@@ -65,3 +65,44 @@ def test_model_artifacts_fit_github_file_size_limit() -> None:
     max_bytes = 50 * 1024 * 1024  # well under GitHub 100 MB limit
     for p in (ROOT / "models").glob("*.joblib"):
         assert p.stat().st_size < max_bytes, f"Model file too large for GitHub: {p}"
+
+
+def test_vercel_entrypoint_and_config_valid() -> None:
+    import importlib.util
+    import json
+
+    vercel_json_path = ROOT / "vercel.json"
+    assert vercel_json_path.is_file()
+    cfg = json.loads(vercel_json_path.read_text(encoding="utf-8"))
+    assert "api/index.py" in cfg.get("functions", {})
+    assert any(r.get("destination") == "/api/index" for r in cfg.get("rewrites", []))
+
+    vercelignore = (ROOT / ".vercelignore").read_text(encoding="utf-8")
+    for excluded in ("datasets/", "database/backups/", "database/*.db", ".env"):
+        assert excluded in vercelignore, f".vercelignore missing {excluded}"
+
+    entry_path = ROOT / "api" / "index.py"
+    assert entry_path.is_file()
+    spec = importlib.util.spec_from_file_location("vercel_api_index", entry_path)
+    assert spec is not None and spec.loader is not None
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    assert hasattr(mod, "app")
+
+    with mod.app.test_client() as client:
+        assert client.get("/api/health").status_code == 200
+        assert client.get("/").status_code == 200
+        assert client.get("/pages/dashboard.html").status_code == 200
+        assert client.get("/assets/js/config.js").status_code == 200
+        r = client.get("/api/health")
+        assert r.headers.get("Strict-Transport-Security") == "max-age=31536000; includeSubDomains"
+        assert "default-src 'self'" in (r.headers.get("Content-Security-Policy") or "")
+
+
+def test_postgres_portable_check_constraint() -> None:
+    from app.models import Dataset
+
+    checks = [c for c in Dataset.__table__.constraints if c.name == "ck_datasets_no_synthetic"]
+    assert len(checks) == 1
+    assert "NOT is_synthetic" in str(checks[0].sqltext)
+

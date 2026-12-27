@@ -1,0 +1,25 @@
+# Exclude raw archives, local SQLite databases, backups, EDA plots, docs, and tests
+# from Vercel CLI uploads (runtime only needs api/, backend/, frontend/, models/).
+datasets/
+database/backups/
+database/*.db
+database/*.db-wal
+database/*.db-shm
+database/*.sqlite
+database/*.sqlite3
+reports/
+notebooks/
+tests/
+documentation/
+render.yaml
+
+# Local environments & caches
+.env
+.env.local
+.env.*.local
+.git/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+venv/
+.venv/
